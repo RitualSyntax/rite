@@ -708,6 +708,6 @@ document.addEventListener('visibilitychange', () => {
   let day = today();
   setInterval(() => { if (today() !== day) { day = today(); render(); loadFeed(); } }, 60000);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
   if (Date.now() - (S.settings.lastSync || 0) > 6 * 3600e3) setTimeout(() => sync(false), 3000);
 })();
